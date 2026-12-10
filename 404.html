@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baho has moved</title>
+  <link rel="canonical" href="https://abikunda513.github.io/baho/">
+  <meta http-equiv="refresh" content="2; url=https://abikunda513.github.io/baho/">
+  <script>
+    // Remove the old app copy saved on this phone, then go to Baho's new home.
+    (async () => {
+      try {
+        if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+        if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+      } catch (e) {}
+      location.replace("https://abikunda513.github.io/baho/" + location.hash);
+    })();
+  </script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #faf6f0; color: #1f2a2a; text-align: center; padding: 3rem 1.5rem; }
+    a { color: #1f5c55; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Baho has moved</h1>
+  <p>Taking you there now… If nothing happens, open
+    <a href="https://abikunda513.github.io/baho/">abikunda513.github.io/baho</a>.</p>
+  <p>On iPhone, add the new link to your Home Screen again and delete the old icon.</p>
+</body>
+</html>
