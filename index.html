@@ -7,11 +7,12 @@
   <link rel="canonical" href="https://abikunda513.github.io/baho/">
   <meta http-equiv="refresh" content="2; url=https://abikunda513.github.io/baho/">
   <script>
-    // Remove the old app copy saved on this phone, then go to Baho's new home.
+    // Remove only the old app saved at this old address (never Baho's new one, which keeps
+    // its notifications), then go to Baho's new home.
     (async () => {
       try {
-        if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
-        if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+        if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations())
+          if (r.scope.includes("/abikunda-hope/")) await r.unregister();
       } catch (e) {}
       location.replace("https://abikunda513.github.io/baho/" + location.hash);
     })();
